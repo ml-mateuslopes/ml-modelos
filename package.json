@@ -1,0 +1,1 @@
+{ "name": "ml-modelos", "private": true, "type": "module", "scripts": { "build": "node build.mjs exemplo" }, "devDependencies": { "esbuild": "0.24.2" } }
