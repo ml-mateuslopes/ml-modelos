@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veja como fica a sua página · ml.</title>
+<meta name="description" content="Monte uma prévia da sua landing page com o seu nome, as suas cores e as suas fotos antes de comprar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400&family=Cormorant+Garamond:wght@500&family=Manrope:wght@500&family=Archivo:wght@800&family=Anton&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ml. em primeira pessoa, claro e calmo.
+   IDEA: uma bancada: à esquerda as escolhas, à direita a página tomando forma.
+   PICTURE: a própria prévia, ao vivo, num quadro de computador ou celular.
+   COLOUR and TYPE: identidade ml. (verde, creme, laranja só no botão; Sora e Inter).
+   LAYOUT: painel fixo à esquerda, prévia à direita; no celular, uma coluna. */
+*{box-sizing:border-box;min-width:0}
+:root{--verde:#0F3D2E;--creme:#EDE6D9;--papel:#F6F2EA;--laranja:#C4512D;--tinta:#16231E;--linha:#D8CFC0}
+html,body{margin:0;height:100%}
+body{background:var(--creme);color:var(--tinta);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:Sora,sans-serif;color:var(--verde);margin:0}
+.app{display:grid;grid-template-columns:420px 1fr;height:100vh}
+.painel{overflow-y:auto;padding:28px 28px 40px;border-right:1px solid var(--linha);background:var(--creme)}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.volta{font-size:14px;font-weight:600;color:var(--verde);text-underline-offset:3px;padding:10px 0}
+.marca{font:700 22px Sora,sans-serif;color:var(--verde);text-decoration:none}
+.marca b{color:var(--laranja)}
+h1{font-size:30px;line-height:1.12;font-weight:600;margin:22px 0 10px;letter-spacing:-.01em}
+.intro{margin:0 0 18px;color:#3b4842}
+.privado{display:flex;gap:12px;background:var(--papel);border:1px solid var(--linha);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.5;margin-bottom:26px}
+.privado svg{flex:none;color:var(--verde);margin-top:2px}
+fieldset{border:0;padding:0;margin:0 0 26px}
+legend{font:600 12px/16px Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--verde);margin-bottom:12px;padding:0}
+label.campo{display:block;font-size:14px;font-weight:500;margin-bottom:12px}
+label.campo span{display:block;margin-bottom:6px}
+input[type=text],input[type=tel],select{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--linha);border-radius:10px;background:#fff;color:var(--tinta)}
+input:focus-visible,select:focus-visible,button:focus-visible,.opcao:focus-within,a:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
+.dica{font-size:13px;color:#56635c;margin:-4px 0 12px}
+.opcoes{display:grid;gap:8px}
+.opcoes.duas{grid-template-columns:1fr 1fr}
+.opcoes.tres{grid-template-columns:repeat(3,1fr)}
+.opcao{position:relative;display:block;cursor:pointer}
+.opcao input{position:absolute;opacity:0;pointer-events:none}
+.opcao .cx{display:block;border:1.5px solid var(--linha);background:#fff;border-radius:12px;padding:12px;min-height:44px;height:100%}
+.opcao input:checked+.cx{border-color:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
+.opcao strong{display:block;font-size:15px;color:var(--verde)}
+.opcao small{display:block;font-size:12.5px;color:#56635c;line-height:1.35;margin-top:2px}
+.opcao .amostra{display:block;font-size:24px;line-height:1.1;color:var(--tinta);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.paletas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.paleta{display:flex;align-items:center;gap:8px;border:1.5px solid var(--linha);background:#fff;border-radius:10px;padding:8px 10px;font:500 13px Inter,sans-serif;cursor:pointer;color:var(--tinta);min-height:44px}
+.paleta[aria-pressed=true]{border-color:var(--verde);box-shadow:inset 0 0 0 1px var(--verde)}
+.paleta i{display:flex}
+.paleta i b{width:14px;height:22px}
+.paleta i b:first-child{border-radius:4px 0 0 4px}.paleta i b:last-child{border-radius:0 4px 4px 0}
+.cores{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cor{display:flex;align-items:center;gap:10px;border:1.5px solid var(--linha);background:#fff;border-radius:10px;padding:8px 10px;font-size:14px}
+.cor input{width:36px;height:30px;border:0;padding:0;background:none;cursor:pointer}
+.arquivos{display:grid;gap:8px}
+.arq{display:flex;align-items:center;gap:12px;border:1.5px dashed var(--linha);background:#fff;border-radius:12px;padding:10px 12px;font-size:14px}
+.arq .mini{width:48px;height:48px;border-radius:8px;background:var(--papel);flex:none;background-size:cover;background-position:center;display:grid;place-items:center;color:#8a948f}
+.arq .txt{flex:1;line-height:1.3}
+.arq .txt small{display:block;color:#56635c;font-size:12.5px}
+.arq label,.arq button{font:600 13px Inter,sans-serif;color:var(--verde);background:none;border:1.5px solid var(--verde);border-radius:999px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.arq button{border-color:transparent;color:#7a3a25;padding:7px 6px}
+.arq input{position:absolute;width:1px;height:1px;opacity:0}
+.cta{position:sticky;bottom:0;background:linear-gradient(transparent,var(--creme) 22%);padding:20px 0 0;margin-top:8px}
+.btn{display:flex;justify-content:center;align-items:center;gap:10px;width:100%;background:var(--laranja);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none;border-radius:999px;padding:15px 20px}
+.btn:hover{filter:brightness(1.06)}
+.cta p{font-size:12.5px;color:#56635c;text-align:center;margin:8px 0 0}
+.palco{display:flex;flex-direction:column;min-height:0;background:#E3DBCC}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;flex-wrap:wrap}
+.barra span{font-size:14px;color:#3b4842}
+.disp{display:flex;background:var(--papel);border-radius:999px;padding:4px}
+.disp button{font:600 13px Inter,sans-serif;border:0;background:none;color:var(--verde);padding:8px 14px;border-radius:999px;cursor:pointer;min-height:36px}
+.disp button[aria-pressed=true]{background:var(--verde);color:var(--creme)}
+.quadro{flex:1;min-height:0;display:flex;justify-content:center;padding:0 20px 20px}
+iframe{border:0;background:#fff;width:100%;height:100%;border-radius:12px;box-shadow:0 10px 40px rgba(22,35,30,.14);transition:width .25s ease}
+.celular iframe{width:390px;max-width:100%;border-radius:28px;border:10px solid var(--tinta)}
+.ir{display:none}
+@media (max-width:980px){
+  .ir{display:block;position:fixed;left:16px;right:16px;bottom:16px;z-index:20;text-align:center;background:var(--verde);color:var(--creme);font:600 15px Inter,sans-serif;text-decoration:none;padding:14px;border-radius:999px;box-shadow:0 8px 24px rgba(22,35,30,.25)}
+  .ir.some{display:none}
+  .app{grid-template-columns:1fr;height:auto}
+  .painel{border-right:0;overflow:visible}
+  .palco{height:88vh}
+  .cta{position:static}
+}
+@media (prefers-reduced-motion:reduce){iframe{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="painel">
+<div class="topo"><a class="marca" href="https://mateuslopes.com.br" target="_blank" rel="noopener">ml<b>.</b></a><a class="volta" href="../index.html">Voltar aos modelos</a></div>
+<h1>Veja como fica a sua página antes de comprar.</h1>
+<p class="intro">Escolha o modelo, coloque o seu nome, as suas cores e as suas fotos. A prévia muda na hora.</p>
+<div class="privado" role="note">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+<span><strong>Nada é enviado para mim.</strong> As fotos e o logo ficam só neste aparelho, para montar a prévia, e somem quando você fechar a página. Os textos são de exemplo: na sua página real, eu escrevo os seus a partir do formulário.</span>
+</div>
+
+<form id="f" autocomplete="off">
+<fieldset>
+<legend>1 · Modelo</legend>
+<div class="opcoes duas">
+<label class="opcao"><input type="radio" name="modelo" value="sereno" checked><span class="cx"><strong>Sereno</strong><small>Respiro, foto em arco, tipografia leve.</small></span></label>
+<label class="opcao"><input type="radio" name="modelo" value="marcante"><span class="cx"><strong>Marcante</strong><small>Tipografia grande, blocos de cor.</small></span></label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2 · Pacote</legend>
+<div class="opcoes tres" id="pacotes"></div>
+</fieldset>
+
+<fieldset>
+<legend>3 · Você</legend>
+<label class="campo"><span>Seu nome, como deve aparecer</span><input type="text" name="nome" maxlength="60" placeholder="Ex.: Ana Ribeiro"></label>
+<label class="campo"><span>Sua área</span><select name="area" id="area"></select></label>
+<label class="campo"><span>Sua profissão, como deve aparecer</span><input type="text" name="profissao" maxlength="50" placeholder="Ex.: Nutricionista"></label>
+<label class="campo"><span>WhatsApp do botão (opcional)</span><input type="tel" name="whatsapp" inputmode="tel" maxlength="20" placeholder="(21) 90000-0000"></label>
+<p class="dica">Serve só para você testar o botão na prévia.</p>
+</fieldset>
+
+<fieldset>
+<legend>4 · Sua marca</legend>
+<div class="arquivos" style="margin-bottom:14px">
+<div class="arq" data-slot="logo"><span class="mini" aria-hidden="true">logo</span><span class="txt">Logo<small id="dica-logo">Se tiver. PNG ou SVG, de preferência sem fundo.</small></span><label>Escolher<input type="file" accept="image/*"></label><button type="button" hidden>Tirar</button></div>
+</div>
+<div id="bloco-fonte">
+<p class="dica" style="margin-top:0">Sem logo, o seu nome aparece escrito. Escolha a fonte:</p>
+<div class="opcoes tres" id="fontes" style="margin-bottom:16px"></div>
+</div>
+<p class="dica" style="margin:0 0 8px">Cores: escolha uma sugestão ou as suas duas cores.</p>
+<div class="paletas" id="paletas"></div>
+<div class="cores">
+<label class="cor"><input type="color" name="primaria" value="#3E5C53"><span>Principal</span></label>
+<label class="cor"><input type="color" name="acento" value="#3E5C53"><span>Destaque e botões</span></label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>5 · Suas fotos</legend>
+<p class="dica" style="margin-top:0">Fotos reais, com boa luz. Se faltar alguma, a prévia mostra o espaço marcado.</p>
+<div class="arquivos" id="fotos"></div>
+</fieldset>
+
+<div class="cta">
+<a class="btn" id="quero" href="#" target="_blank" rel="noopener">Gostei. Quero essa página</a>
+<p>Abre uma conversa comigo no WhatsApp com as suas escolhas. As fotos não vão junto.</p>
+</div>
+</form>
+<a class="ir" href="#palco">Ver minha prévia</a>
+</aside>
+
+<main class="palco" id="palco">
+<div class="barra"><span id="resumo"></span>
+<div class="disp" role="group" aria-label="Ver como"><button type="button" data-d="pc" aria-pressed="true">Computador</button><button type="button" data-d="cel" aria-pressed="false">Celular</button></div>
+</div>
+<div class="quadro" id="quadro"><iframe id="previa" title="Prévia da sua página"></iframe></div>
+</main>
+</div>
+
+<!--ML_BUNDLE-->
+<script>
+{
+const ML = window.ML;
+const WA_ML = '5521920506514';
+const PRECOS = { start: 'R$ 249', essencial: 'R$ 299', completa: 'R$ 349' };
+const f = document.getElementById('f');
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const arquivos = {}; // slot -> object URL, só na memória
+
+$('pacotes').innerHTML = Object.entries(ML.PACOTES).map(([id, p], i) =>
+  `<label class="opcao"><input type="radio" name="pacote" value="${id}"${id === 'essencial' ? ' checked' : ''}><span class="cx"><strong>${p.nome}</strong><small>${p.secoes.length} seções · ${PRECOS[id]}</small></span></label>`).join('');
+$('area').innerHTML = Object.entries(ML.AREAS).map(([id, a]) => `<option value="${id}">${esc(a.rotulo)}</option>`).join('');
+
+const val = (n) => (f.elements[n] && f.elements[n].value) || '';
+const modelo = () => f.querySelector('[name=modelo]:checked').value;
+const pacote = () => f.querySelector('[name=pacote]:checked').value;
+
+function desenharFontes() {
+  const atual = f.querySelector('[name=fonte]:checked')?.value;
+  const lista = ML.FONTES[modelo()];
+  const sel = lista.some((x) => x.id === atual) ? atual : lista[0].id;
+  $('fontes').innerHTML = lista.map((x) =>
+    `<label class="opcao"><input type="radio" name="fonte" value="${x.id}"${x.id === sel ? ' checked' : ''}><span class="cx"><span class="amostra" style="font-family:'${x.familia}'">${esc(val('nome').trim().split(/\s+/)[0] || 'Ana')}</span><small>${x.descricao}</small></span></label>`).join('');
+}
+function desenharPaletas() {
+  const p = val('primaria').toUpperCase(), a = val('acento').toUpperCase();
+  $('paletas').innerHTML = ML.PALETAS[modelo()].map((x, i) =>
+    `<button type="button" class="paleta" data-i="${i}" aria-pressed="${x.primaria === p && x.acento === a}"><i><b style="background:${x.primaria}"></b><b style="background:${x.acento}"></b></i>${x.nome}</button>`).join('');
+}
+function aplicarPaleta(x) { f.elements.primaria.value = x.primaria; f.elements.acento.value = x.acento; }
+
+const SLOTS = { start: [['retrato', 'Retrato', 'Na vertical'], ['trabalhando', 'Atendendo ou trabalhando', 'Para a seção Sobre']] };
+SLOTS.essencial = SLOTS.completa = [...SLOTS.start, ...[1, 2, 3, 4].map((n) => [`espaco${n}`, `Espaço ${n}`, 'Na horizontal'])];
+function desenharFotos() {
+  $('fotos').innerHTML = SLOTS[pacote()].map(([id, nome, dica]) =>
+    `<div class="arq" data-slot="${id}"><span class="mini" aria-hidden="true">foto</span><span class="txt">${nome}<small>${dica}</small></span><label>Escolher<input type="file" accept="image/*"></label><button type="button" hidden>Tirar</button></div>`).join('');
+  document.querySelectorAll('#fotos .arq').forEach(marcarSlot);
+}
+function marcarSlot(el) {
+  const url = arquivos[el.dataset.slot];
+  const mini = el.querySelector('.mini');
+  mini.style.backgroundImage = url ? `url("${url}")` : '';
+  mini.textContent = url ? '' : (el.dataset.slot === 'logo' ? 'logo' : 'foto');
+  el.querySelector('button').hidden = !url;
+  el.querySelector('label').firstChild.textContent = url ? 'Trocar' : 'Escolher';
+}
+
+function estado() {
+  const fotos = { retrato: arquivos.retrato, trabalhando: arquivos.trabalhando, espaco: [1, 2, 3, 4].map((n) => arquivos[`espaco${n}`]) };
+  const tel = val('whatsapp').replace(/\D/g, '');
+  return {
+    modelo: modelo(), pacote: pacote(), nome: val('nome'), area: val('area'), profissao: val('profissao'),
+    whatsapp: tel.length >= 10 ? (tel.startsWith('55') ? tel : '55' + tel) : '',
+    logo: arquivos.logo || '', fotos, primaria: val('primaria'), acento: val('acento'),
+    fonte: f.querySelector('[name=fonte]:checked')?.value,
+  };
+}
+
+const ifr = $('previa');
+let rolagem = 0, agendado = 0;
+function atualizar() {
+  clearTimeout(agendado);
+  agendado = setTimeout(() => {
+    try { rolagem = ifr.contentWindow.scrollY || 0; } catch (e) { rolagem = 0; }
+    const e = estado();
+    ifr.srcdoc = ML.gerar(e);
+    $('resumo').textContent = `Modelo ${e.modelo === 'sereno' ? 'Sereno' : 'Marcante'} · ${ML.PACOTES[e.pacote].nome}`;
+    $('bloco-fonte').style.opacity = e.logo ? .45 : 1;
+    $('dica-logo').textContent = e.modelo === 'marcante' ? 'Se tiver. No Marcante o topo é escuro: prefira a versão clara do logo.' : 'Se tiver. PNG ou SVG, de preferência sem fundo.';
+    const fonte = ML.FONTES[e.modelo].find((x) => x.id === e.fonte);
+    const msg = `Olá, Mateus! Montei uma prévia no site: modelo ${e.modelo === 'sereno' ? 'Sereno' : 'Marcante'}, pacote ${ML.PACOTES[e.pacote].nome}, cores ${e.primaria.toUpperCase()} e ${e.acento.toUpperCase()}${e.logo ? ', com meu logo' : `, fonte ${fonte ? fonte.nome : ''}`}. Quero seguir com a minha página.`;
+    $('quero').href = `https://wa.me/${WA_ML}?text=${encodeURIComponent(msg)}`;
+  }, 120);
+}
+ifr.addEventListener('load', () => {
+  try {
+    const d = ifr.contentDocument;
+    d.querySelectorAll('a[href^="http"]').forEach((a) => { a.target = '_blank'; a.rel = 'noopener'; });
+    ifr.contentWindow.scrollTo(0, rolagem);
+  } catch (e) {}
+});
+
+f.addEventListener('input', (ev) => {
+  const n = ev.target.name;
+  if (n === 'primaria' || n === 'acento') desenharPaletas();
+  if (n === 'nome') desenharFontes();
+  atualizar();
+});
+f.addEventListener('change', (ev) => {
+  const n = ev.target.name;
+  if (n === 'modelo') { aplicarPaleta(ML.PALETAS[modelo()][0]); desenharFontes(); desenharPaletas(); }
+  if (n === 'pacote') desenharFotos();
+  if (n === 'area') ph();
+  if (ev.target.type === 'file') {
+    const el = ev.target.closest('.arq'); const file = ev.target.files[0];
+    if (file && file.type.startsWith('image/')) {
+      if (arquivos[el.dataset.slot]) URL.revokeObjectURL(arquivos[el.dataset.slot]);
+      arquivos[el.dataset.slot] = URL.createObjectURL(file);
+      marcarSlot(el);
+    }
+    ev.target.value = '';
+  }
+  atualizar();
+});
+f.addEventListener('click', (ev) => {
+  const pal = ev.target.closest('.paleta');
+  if (pal) { aplicarPaleta(ML.PALETAS[modelo()][+pal.dataset.i]); desenharPaletas(); atualizar(); }
+  const tirar = ev.target.closest('.arq button');
+  if (tirar) { const el = tirar.closest('.arq'); URL.revokeObjectURL(arquivos[el.dataset.slot]); delete arquivos[el.dataset.slot]; marcarSlot(el); atualizar(); }
+});
+f.addEventListener('submit', (ev) => ev.preventDefault());
+document.querySelectorAll('.disp button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.disp button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  $('quadro').classList.toggle('celular', b.dataset.d === 'cel');
+}));
+if (matchMedia('(max-width:700px)').matches) $('quadro').classList.add('celular'), document.querySelector('[data-d=cel]').click();
+
+const ph = () => { const a = ML.AREAS[val('area')]; f.elements.profissao.placeholder = a.profissao ? `Ex.: ${a.profissao}` : 'Ex.: Sua profissão'; };
+ph();
+new IntersectionObserver((en) => document.querySelector('.ir').classList.toggle('some', en[0].isIntersecting), { threshold: .15 }).observe($('palco'));
+desenharFontes(); desenharPaletas(); desenharFotos(); atualizar();
+}
+</script>
+</body>
+</html>
