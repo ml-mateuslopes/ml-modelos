@@ -1,0 +1,87 @@
+{
+  "_nota": "Conteúdo fictício para as prévias dos modelos. Nenhum dado é de cliente real.",
+  "exemplo": true,
+  "meta": {
+    "titulo": "Helena Duarte · Fisioterapeuta em Niterói",
+    "descricao": "Fisioterapia ortopédica, pilates clínico e reabilitação em Icaraí, Niterói. Atendimento individual com hora marcada.",
+    "url": ""
+  },
+  "marca": {
+    "nome": "Helena Duarte",
+    "profissao": "Fisioterapeuta",
+    "registro": "CREFITO-0 000000-F",
+    "logo": "",
+    "cidade": "Icaraí, Niterói"
+  },
+  "whatsapp": {
+    "numero": "",
+    "mensagem": "Olá, Helena. Vi sua página e quero agendar uma avaliação."
+  },
+  "abertura": {
+    "frase": "Fisioterapia para voltar a se mexer sem dor.",
+    "apoio": "Atendo adultos e idosos com dor nas costas, no joelho e no ombro, com um plano feito para a sua rotina.",
+    "botao": "Agendar pelo WhatsApp"
+  },
+  "sobre": {
+    "titulo": "Prazer, eu sou a Helena.",
+    "textos": [
+      "Atendo com hora marcada e sem pressa. Antes de qualquer exercício, eu escuto: onde dói, quando dói e o que você quer voltar a fazer.",
+      "Cada sessão é individual. Você sai sabendo o que fizemos e o que fazer em casa até a próxima."
+    ],
+    "destaques": ["Atendimento individual", "Sessões de 50 minutos", "Exercícios para fazer em casa"]
+  },
+  "servicos": {
+    "titulo": "Como posso te ajudar",
+    "itens": [
+      { "icone": "atividade", "nome": "Fisioterapia ortopédica", "linha": "Dores e lesões em músculos, articulações e tendões." },
+      { "icone": "coluna", "nome": "Dor na coluna", "linha": "Lombar, cervical e postura no dia a dia." },
+      { "icone": "escudo", "nome": "Reabilitação pós-cirúrgica", "linha": "Retomada segura depois de cirurgias ortopédicas." },
+      { "icone": "folha", "nome": "Pilates clínico", "linha": "Força e mobilidade com exercícios orientados." },
+      { "icone": "pessoa", "nome": "Fisioterapia para idosos", "linha": "Equilíbrio, prevenção de quedas e autonomia." },
+      { "icone": "casa", "nome": "Atendimento em casa", "linha": "Para quem tem dificuldade de se deslocar." }
+    ]
+  },
+  "como": {
+    "titulo": "Como funciona o atendimento",
+    "passos": [
+      { "nome": "Você me chama", "texto": "Pelo WhatsApp. Eu respondo e encontramos um horário." },
+      { "nome": "Primeira avaliação", "texto": "Conversamos e eu examino o seu movimento, com calma." },
+      { "nome": "Plano de tratamento", "texto": "Você entende o que vamos fazer e por quanto tempo." },
+      { "nome": "Sessões e casa", "texto": "Ajusto os exercícios conforme você evolui." }
+    ]
+  },
+  "espaco": {
+    "titulo": "Um consultório para você ficar à vontade",
+    "texto": "Sala ampla e arejada, no térreo, com acesso sem escadas e estacionamento conveniado em frente.",
+    "fotos": 4
+  },
+  "prova": {
+    "tipo": "paraquem",
+    "titulo": "Para quem é",
+    "itens": [
+      { "nome": "Quem convive com dor", "texto": "Nas costas, no pescoço ou nas articulações, e já cansou de remédio." },
+      { "nome": "Quem passou por cirurgia", "texto": "E quer voltar à rotina com segurança e orientação." },
+      { "nome": "Quem quer envelhecer bem", "texto": "Com equilíbrio, força e autonomia para fazer o que gosta." }
+    ],
+    "depoimentos": []
+  },
+  "faq": {
+    "titulo": "Perguntas frequentes",
+    "itens": [
+      { "p": "Preciso de pedido médico?", "r": "Não é obrigatório. Se você tiver exames ou pedido, traga na primeira avaliação." },
+      { "p": "Você atende plano de saúde?", "r": "Atendo particular e emito recibo para você pedir reembolso ao seu plano." },
+      { "p": "Quanto tempo dura cada sessão?", "r": "Cerca de 50 minutos, sempre individual." },
+      { "p": "Quantas sessões vou precisar?", "r": "Depende do caso. Na avaliação eu explico o plano e a estimativa." },
+      { "p": "Você atende em casa?", "r": "Sim, em Niterói, para quem tem dificuldade de se deslocar." }
+    ]
+  },
+  "contato": {
+    "chamada": "Vamos começar pela avaliação?",
+    "apoio": "Me chame no WhatsApp. Eu respondo no mesmo dia útil.",
+    "endereco": "Rua Exemplo, 123, sala 4 · Icaraí, Niterói – RJ",
+    "mapa": "",
+    "horario": ["Segunda a sexta, 8h às 19h", "Sábado, 8h às 12h"],
+    "instagram": "exemplo",
+    "outros": []
+  }
+}
